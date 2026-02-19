@@ -1,47 +1,71 @@
 # ☕ Coffee Manager System
 
-Sistema profesional de gestión cafetera desarrollado con **Spring Boot 3.4** y **React + PrimeReact**. Diseñado para el control administrativo de sedes, caficultores, fincas, cosechas, compras e inventario en tiempo real.
+> **Plataforma Enterprise para la Gestión Integral de la Cadena Cafetera**
 
-## 🚀 Tecnologías Principales
+[![Java](https://img.shields.io/badge/Java-17-orange.svg?style=flat-square&logo=java)](https://www.oracle.com/java/)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4.3-brightgreen.svg?style=flat-square&logo=springboot)](https://spring.io/projects/spring-boot)
+[![React](https://img.shields.io/badge/React-19-blue.svg?style=flat-square&logo=react)](https://reactjs.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC.svg?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
-- **Backend**: Java 21, Spring Boot 3.4, Spring Security (JWT), Hibernate/JPA, MySQL.
-- **Frontend**: React 19, Vite, Tailwind CSS v4, PrimeReact, Framer Motion.
-- **Seguridad**: Autenticación basada en JWT con roles (ADMIN, OPERADOR).
+## 🌟 Resumen del Proyecto
 
-## 🛠️ Estructura del Proyecto
+**Coffee Manager** es una aplicación Full Stack diseñada para modernizar la administración de la industria del café. Desde el censo de caficultores y fincas hasta el control de inventario en tiempo real sincronizado con las compras, el sistema ofrece una solución robusta y escalable para cooperativas o empresas comercializadoras de café.
 
-```text
-├── cafeteros/            # Backend (Spring Boot)
-└── FRONTEND/             # Frontend (React + Vite)
-```
+---
 
-## ⚙️ Configuración y Despliegue
+## ⚡ Características Destacadas (Highlights)
+
+- 🛡️ **Seguridad de Grado Bancario**: Implementación de JWT (JSON Web Tokens) con Spring Security, manejo de roles (Admin/Operador) y protección de endpoints a nivel de método.
+- 🏗️ **Arquitectura Limpia**: Backend desacoplado por capas (Controller, Service, Repository, Model/DTO) siguiendo principios SOLID.
+- 📦 **Inventario Automático**: Lógica de negocio avanzada donde la compra de café dispara actualizaciones atómicas en el stock por sede.
+- 🎨 **Interfaz Premium**: Dashboard colapsable estilo AdminLTE construido con PrimeReact, Framer Motion para micro-animaciones y diseño responsivo.
+- 📊 **Dashboard Estadístico**: Vista consolidada con KPIs clave (Inversión total, kilos comprados, censo de productores).
+
+---
+
+## 🛠️ Stack Tecnológico
+
+### Backend
+
+- **Core**: Java 17, Spring Boot 3.4
+- **Seguridad**: Spring Security + JWT
+- **Persistencia**: Spring Data JPA + MySQL
+- **Documentación**: Swagger UI / OpenAPI 3.0
+
+### Frontend
+
+- **Framework**: React 19 + Vite
+- **UI Components**: PrimeReact (Enterprise UI)
+- **Styling**: Tailwind CSS v4
+- **Icons & Animation**: Lucide React + Framer Motion
+
+---
+
+## ⚙️ Instalación y Configuración
 
 ### 1. Requisitos Previos
 
-- Java 17
-- Node.js (v18+)
-- MySQL Server 8.0+
+- **Java 17** instalado.
+- **Node.js** (v18 o superior).
+- **MySQL** Server corriendo.
 
-### 2. Base de Datos
+### 2. Preparación de Base de Datos
 
-- Crear una base de datos llamada `coffee_manager`.
-- El sistema utiliza `ddl-auto: update`, por lo que las tablas se crearán automáticamente.
-- Configurar credenciales en `cafeteros/src/main/resources/application.properties`.
+1. Crear base de datos: `CREATE DATABASE coffee_manager;`
+2. Configurar credenciales en `cafeteros/src/main/resources/application.properties`.
 
-### 3. Backend (Spring Boot)
+### 3. Ejecución del Backend
 
 ```bash
 cd cafeteros
 ./mvnw spring-boot:run
 ```
 
-_El servidor iniciará en `http://localhost:8080`_
+- Swagger en: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+- **User**: `admin` | **Password**: `admin123`
 
-- **Swagger UI**: `http://localhost:8080/swagger-ui.html`
-- **Usuario Inicial**: `admin` / `admin123`
-
-### 4. Frontend (React)
+### 4. Ejecución del Frontend
 
 ```bash
 cd FRONTEND
@@ -49,16 +73,23 @@ npm install
 npm run dev
 ```
 
-_La aplicación iniciará en `http://localhost:5173`_
+- App en: [http://localhost:5173](http://localhost:5173)
 
-## 🛡️ Funcionalidades Clave
+---
 
-- **Seguridad Robusta**: Rutas protegidas por JWT y menú lateral colapsable dinámico según el rol.
-- **Gestión Geográfica**: Control de sedes, fincas y lotes por altitud y variedad.
-- **Operación de Campo**: Registro diario de cosechas y compras de café.
-- **Inventario Inteligente**: Actualización automática de stock en sede al registrar una compra.
-- **Panel Administrativo**: Control total de usuarios y estadísticas consolidadas.
+## � Estructura del Código
 
-## 🎨 Diseño
+```text
+├── cafeteros/              # Core API (Spring Boot)
+│   ├── src/main/java/.../  # Controladores, Servicios, Seguridad
+│   └── src/main/resources/ # Configuración y Propiedades
+└── FRONTEND/               # Cliente (React)
+    ├── src/api/            # Configuración de Axios & Interceptores
+    ├── src/components/     # Layout, Sidebar, UI Elements
+    └── src/pages/          # Módulos (Sedes, Compras, Inventario, etc.)
+```
 
-Inspirado en **AdminLTE**, con un tema oscuro (`lara-dark-amber`) optimizado para la gestión operativa y estética premium.
+---
+
+
+_Desarrollado como pieza de portfolio profesional para demostrar habilidades en arquitectura Full Stack por Luis Felipe Lasso Cuastumal._
