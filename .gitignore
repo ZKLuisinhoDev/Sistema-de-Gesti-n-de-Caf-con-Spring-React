@@ -1,0 +1,41 @@
+# Root .gitignore to manage both Backend and Frontend
+
+# Java / Spring Boot (cafeteros/)
+cafeteros/target/
+cafeteros/.mvn/wrapper/maven-wrapper.jar
+cafeteros/HELP.md
+cafeteros/.apt_generated
+cafeteros/.classpath
+cafeteros/.factorypath
+cafeteros/.project
+cafeteros/.settings
+cafeteros/.springBeans
+cafeteros/.sts4-cache
+
+# JavaScript / React (FRONTEND/)
+FRONTEND/node_modules/
+FRONTEND/dist/
+FRONTEND/dist-ssr/
+FRONTEND/*.local
+FRONTEND/.eslintcache
+
+# Logs and Temp
+*.log
+logs/
+temp/
+
+# IDE Specific
+.idea/
+.vscode/
+*.iws
+*.iml
+*.ipr
+*.swp
+*.swo
+
+# OS Specific
+.DS_Store
+Thumbs.db
+
+# Database (Optional local dumps)
+*.sql
